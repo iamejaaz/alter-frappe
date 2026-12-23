@@ -1,6 +1,7 @@
 # Frappe skills for Alter
 
-Give this repo link to your coding agent and say: install this plugin.
+> [!IMPORTANT]
+> **Give this repo link to your coding agent and say: install this plugin.**
 
 This is a plugin of skills for people who build with the Frappe Framework. It works in the Alter desktop app, in Claude Code and in Codex. A skill is a folder with a `SKILL.md` file that tells the agent how to do one kind of work.
 
