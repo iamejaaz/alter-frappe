@@ -50,6 +50,21 @@ The copy replaces a folder with the same name. If the user has their own skill w
 
 Nothing else is installed by this plugin. When a skill needs a tool, the agent installs it by following that skill.
 
+### Set up frappectl
+
+`frappectl` (short name `fr`) lets the agent read and write data on a Frappe site without a bench. The agent does the install by following the `frappectl` skill. You only sign in once per site.
+
+1. Install it: `uv tool install frappectl` (or `pipx install frappectl`).
+2. Sign in to a site from your own terminal. A browser opens and no key is stored:
+
+   ```bash
+   fr auth login https://erp.example.com --oauth --name mysite
+   ```
+
+3. Check it: `fr auth whoami -s mysite`.
+
+A new site profile is read-only. Add `--writable` to the login when you want the agent to change data, or run `fr auth configure mysite --writable` later. Never paste an API key or password into a chat.
+
 ## Skills
 
 | Skill | What it does |
