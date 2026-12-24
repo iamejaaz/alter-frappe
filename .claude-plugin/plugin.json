@@ -1,1 +1,1 @@
-{"name": "Frappe", "description": "Skills for Frappe developers: set up a bench, debug a site, fix issues, write, review and backport pull requests, and query sites with frappectl.", "version": "0.1.0"}
+{"name": "Frappe", "description": "Skills for Frappe developers: set up a bench, debug a site, look up its DocTypes, records and permissions, find the code and docs that apply, make print formats, fix issues, write, review and backport pull requests, and query sites with frappectl.", "version": "0.2.0"}

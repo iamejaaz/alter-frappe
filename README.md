@@ -22,6 +22,7 @@ Alter copies every folder under `skills/` that has a `SKILL.md` to `~/.claude/sk
 1. Clone the repo to a temporary folder:
 
    ```sh
+   rm -rf /tmp/alter-frappe
    git clone --depth 1 https://github.com/iamejaaz/alter-frappe /tmp/alter-frappe
    ```
 
@@ -30,7 +31,7 @@ Alter copies every folder under `skills/` that has a `SKILL.md` to `~/.claude/sk
    ```sh
    mkdir -p ~/.claude/skills
    for d in /tmp/alter-frappe/skills/*/; do
-     [ -f "$d/SKILL.md" ] && rm -rf ~/.claude/skills/"$(basename "$d")" && cp -R "$d" ~/.claude/skills/
+     [ -f "$d/SKILL.md" ] && rm -rf ~/.claude/skills/"$(basename "$d")" && cp -R "${d%/}" ~/.claude/skills/
    done
    ```
 
@@ -45,6 +46,7 @@ The copy replaces a folder with the same name. If the user has their own skill w
 
 - `git`, and the GitHub CLI `gh`, signed in (`gh auth status`), for the pull request skills.
 - `jq` and `python3` for the review scripts.
+- `poppler` (the `pdftoppm` command) for the page images of `frappe-print-format`: `brew install poppler` or `apt install poppler-utils`.
 - A local bench for anything that runs code. The `frappe-bench-setup` skill makes one.
 - The `frappectl` CLI for the `frappectl` skill. The skill itself tells the agent how to install it.
 
@@ -78,6 +80,9 @@ A new site profile is read-only. Add `--writable` to the login when you want the
 | `frappe-backport-feature` | Ports a merged develop change to a stable hotfix branch and tests it there. |
 | `resolve-backport-conflicts` | Resolves the conflict markers that Mergify commits in a backport pull request. |
 | `frappectl` | Reads and writes data on a Frappe site from the command line with `frappectl` (`fr`). |
+| `frappe-site-lookup` | Looks things up on a local site: the right DocType, its real fields, records and reports as a given user, and why a user can or cannot do something. |
+| `frappe-find-code` | Finds the method, hook or docs page that applies on a bench, and follows overrides to the code that really runs. |
+| `frappe-print-format` | Makes or fixes a print format for the version the site runs, and checks it by rendering a real record to PDF. |
 
 Skills that write to GitHub show the draft first and wait for a yes before they post.
 
@@ -94,3 +99,5 @@ Skills that write to GitHub show the draft first and wait for a yes before they 
 ## License
 
 MIT. See `LICENSE`.
+
+The record count and the report filter checks in `skills/frappe-site-lookup/scripts` are adapted from Flow, the assistant in [frappe/frappe](https://github.com/frappe/frappe/blob/develop/frappe/flow/tools/builtins.py). That code is under the [MIT License](https://github.com/frappe/frappe/blob/develop/LICENSE), Copyright (c) 2016-2021 Frappe Technologies Pvt. Ltd.
